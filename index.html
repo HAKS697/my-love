@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ငါ့ရဲ့ချစ်သူအတွက်</title>
+    <style>
+        body {
+            background: linear-gradient(145deg, #ffdde1, #ee9ca7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial;
+            padding: 20px;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            border-radius: 48px;
+            padding: 30px 25px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .photo-frame {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 4px solid #ff7b8c;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .beating-heart {
+            font-size: 70px;
+            display: inline-block;
+            animation: beat 0.8s infinite ease;
+            margin: 5px 0;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .love-message {
+            background: #fff0f3;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            color: #a13e4d;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .btn-heart {
+            background: #ff7b8c;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 5px 12px #ffb7c3;
+        }
+        .btn-heart:active {
+            transform: scale(0.97);
+        }
+        .footer {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #bc6a7a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- ပုံနေရာ (အောက်က src="girl.jpg" ကို မပြောင်းပါနဲ့) -->
+    <div class="photo-frame">
+        <img src="girl.jpg" alt="ငါ့ချစ်သူ">
+    </div>
+
+    <!-- တုန်ခါနေတဲ့ နှလုံးသား -->
+    <div class="beating-heart">
+        💓
+    </div>
+
+    <!-- ချစ်ကြောင်း စာသား (ကိုယ်ပြင်ချင်ရင် ပြင်လို့ရတယ်) -->
+    <div class="love-message">
+        <p>✨ မင်းဟာ ငါ့ဘဝရဲ့ အလင်းရောင်ပါ ✨</p>
+        <p>မင်းရဲ့အပြုံးလေးတစ်ချက်က ငါ့နေ့တိုင်းကို လှပစေတယ်။</p>
+        <p>မင်းကို ထာဝရ ချစ်တယ်။ 💗</p>
+        <p style="text-align:right; margin-top:10px;">— မင်းရဲ့ ချစ်သူ</p>
+    </div>
+
+    <!-- နှိပ်လိုက်ရင် တုန်ခါမယ် -->
+    <button class="btn-heart" id="vibrateBtn">💖 နှိပ်လိုက်ပါ 💖</button>
+    <div class="footer">
+        🌹 မင်းအတွက် အမြဲ ရိုက်ခုန်နေတဲ့ နှလုံးသားပါ 🌹
+    </div>
+</div>
+
+<script>
+    const btn = document.getElementById('vibrateBtn');
+    const heart = document.querySelector('.beating-heart');
+    
+    btn.addEventListener('click', function() {
+        // ဖုန်းတုန်ခါမယ်
+        if (navigator.vibrate) navigator.vibrate(200);
+        
+        // နှလုံးသား ခဏကြီးသွားမယ်
+        heart.style.transform = 'scale(1.6)';
+        setTimeout(() => {
+            heart.style.transform = '';
+        }, 250);
+        
+        // သေးသေးလေး အကြောင်းပြန်မယ်
+        alert('💗 မင်းအတွက်ပဲ 💗');
+    });
+</script>
+
+</body>
+</html>
